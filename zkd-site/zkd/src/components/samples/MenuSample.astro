@@ -1,0 +1,28 @@
+---
+// Concept piece: dine-in menu for a fictional taqueria.
+const items = [
+  ["Al pastor", "4.5"],
+  ["Carne asada", "5"],
+  ["Birria + consomé", "6"],
+  ["Hongos (veg)", "4"],
+];
+---
+
+<div class="@container w-full">
+<div class="aspect-[3/4] w-full bg-[#efe6d3] text-[#1d1a15] p-[7cqw] flex flex-col shadow-2xl shadow-black/50">
+  <div class="flex items-center justify-between text-[3.2cqw] font-bold uppercase tracking-[0.2em] text-[#b8391f]">
+    <span>Est. 2019</span><span>Tacos</span>
+  </div>
+  <p class="font-display font-black uppercase leading-[0.82] text-[19cqw] mt-[4cqw]">Luna<br/>Taqueria</p>
+  <div class="mt-[3cqw] h-[0.8cqw] w-[22cqw] bg-[#b8391f]"></div>
+  <ul class="mt-auto space-y-[3cqw] text-[4.6cqw] font-semibold">
+    {items.map(([n, p]) => (
+      <li class="flex items-baseline gap-[2cqw]">
+        <span>{n}</span>
+        <span class="flex-1 border-b-[0.5cqw] border-dotted border-[#1d1a15]/40 translate-y-[-1cqw]"></span>
+        <span class="font-display font-black text-[6cqw]">{p}</span>
+      </li>
+    ))}
+  </ul>
+</div>
+</div>

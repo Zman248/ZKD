@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  /* Palette: dark & bold */
+  --color-ink: #0e0d0b;
+  --color-ink-2: #171512;
+  --color-ink-3: #211e1a;
+  --color-line: #2e2a24;
+  --color-cream: #f2ebdd;
+  --color-cream-dim: #b9b1a2;
+  --color-mute: #847d70;
+  --color-gold: #d9a441;
+  --color-gold-hi: #f0c46a;
+  --color-tomato: #e0482f;
+  --color-sage: #9fb07a;
+
+  /* Type */
+  --font-display: "Big Shoulders Display", "Arial Narrow", sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+  }
+  ::selection {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Big condensed headlines */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.86;
+    letter-spacing: -0.01em;
+  }
+  .eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  /* The one CTA style used everywhere */
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-weight: 800;
+    padding: 0.95rem 1.4rem;
+    border-radius: 999px;
+    transition: transform 0.4s var(--ease-out-expo), background 0.2s;
+  }
+  .btn-cta:hover {
+    background: var(--color-gold-hi);
+    transform: translateY(-2px);
+  }
+  .btn-cta .arrow {
+    transition: transform 0.4s var(--ease-out-expo);
+  }
+  .btn-cta:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  /* Film grain over everything */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.07;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-out-expo), transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--d, 0ms);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Marquee */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+/* Hero line rise */
+@keyframes rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
+}
+.rise > span {
+  display: inline-block;
+  animation: rise 1.1s var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .marquee-track, .rise > span { animation: none; }
+  html { scroll-behavior: auto; }
+}

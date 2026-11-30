@@ -1,0 +1,30 @@
+---
+import Logo from "./Logo.astro";
+import CtaButton from "./CtaButton.astro";
+import { brand } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line">
+  <div class="mx-auto max-w-7xl px-5 pt-16 pb-10 md:px-10">
+    <div class="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+      <div>
+        <Logo class="text-[26vw] text-cream md:text-[12rem]" />
+        <p class="mt-4 text-sm font-semibold uppercase tracking-[0.2em] text-mute">{brand.name}</p>
+      </div>
+      <div class="flex flex-col items-start gap-5 md:items-end">
+        <a href={brand.phoneHref} class="font-display text-4xl font-black text-cream transition-colors hover:text-gold">{brand.phone}</a>
+        <CtaButton />
+      </div>
+    </div>
+    <div class="mt-14 flex flex-col gap-3 border-t border-line pt-6 text-sm text-mute md:flex-row md:justify-between">
+      <p>© {year} {brand.name}. {brand.location}</p>
+      <div class="flex gap-6">
+        <a class="hover:text-cream" href={brand.smsHref}>Text</a>
+        <a class="hover:text-cream" href={brand.phoneHref}>Call</a>
+        {brand.email && <a class="hover:text-cream" href={`mailto:${brand.email}`}>Email</a>}
+        {brand.instagram && <a class="hover:text-cream" href={brand.instagram}>Instagram</a>}
+      </div>
+    </div>
+  </div>
+</footer>

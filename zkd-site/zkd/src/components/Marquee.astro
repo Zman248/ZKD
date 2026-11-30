@@ -1,0 +1,15 @@
+---
+import { marquee } from "../data/site";
+const row = [...marquee, ...marquee];
+---
+
+<div class="relative border-y border-line bg-gold text-ink overflow-hidden" aria-label={marquee.join(", ")}>
+  <div class="marquee-track flex w-max items-center py-4" aria-hidden="true">
+    {row.map((item) => (
+      <span class="flex items-center font-display text-4xl font-black uppercase md:text-5xl">
+        <span class="px-6">{item}</span>
+        <svg class="w-6" viewBox="0 0 24 12" fill="currentColor"><path d="M0 3l6 4 6-7 6 7 6-4-2 9H2z"/></svg>
+      </span>
+    ))}
+  </div>
+</div>

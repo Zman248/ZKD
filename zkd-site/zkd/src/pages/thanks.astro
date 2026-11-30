@@ -1,0 +1,15 @@
+---
+// Shown if someone submits the form with JavaScript turned off.
+import Base from "../layouts/Base.astro";
+import Logo from "../components/Logo.astro";
+import { brand } from "../data/site";
+---
+
+<Base title="Thanks | ZKD">
+  <main class="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center px-5 md:px-10">
+    <a href="/" class="text-4xl"><Logo /></a>
+    <h1 class="display mt-10 text-7xl md:text-9xl">Got it.<br/><span class="text-gold">Mockup's coming.</span></h1>
+    <p class="mt-6 text-lg text-cream-dim">I'll reach out within 24 hours. Want to speed it up? Text me photos of your spot at <a class="font-bold text-cream underline decoration-gold underline-offset-4" href={brand.smsHref}>{brand.phone}</a>.</p>
+    <a href="/" class="btn-cta mt-10 self-start">Back to the site <span class="arrow" aria-hidden="true">→</span></a>
+  </main>
+</Base>

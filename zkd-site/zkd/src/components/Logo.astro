@@ -1,0 +1,14 @@
+---
+// ZKD wordmark with a small crown over the K.
+interface Props { class?: string }
+const { class: cls = "" } = Astro.props;
+---
+
+<span class={`inline-flex items-end gap-[0.06em] font-display font-black uppercase leading-none tracking-tight ${cls}`} aria-label="ZKD">
+  <span aria-hidden="true">Z</span>
+  <span class="relative" aria-hidden="true">
+    <svg class="absolute -top-[0.42em] left-1/2 w-[0.62em] -translate-x-1/2 text-gold" viewBox="0 0 24 12" fill="currentColor"><path d="M0 3l6 4 6-7 6 7 6-4-2 9H2z"/></svg>
+    K
+  </span>
+  <span aria-hidden="true">D</span>
+</span>

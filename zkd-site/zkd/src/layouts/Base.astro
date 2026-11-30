@@ -1,0 +1,37 @@
+---
+import "@fontsource/big-shoulders-display/700";
+import "@fontsource/big-shoulders-display/900";
+import "@fontsource-variable/manrope";
+import "../styles/global.css";
+import { brand } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = `${brand.short} | ${brand.name}`,
+  description = "Menus, social posts, flyers, and promo videos for restaurants and local businesses. Get a free mockup.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0e0d0b" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="grain min-h-dvh overflow-x-clip">
+    <slot />
+    <script>
+      import "../scripts/reveal.ts";
+    </script>
+  </body>
+</html>
